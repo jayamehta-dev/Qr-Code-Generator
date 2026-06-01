@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Studio – Generate & Send</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      QR Studio
+    </div>
+    <div class="header-badge">✦ Free & Instant</div>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+
+    <!-- LEFT PANEL: Form -->
+    <div class="left-panel">
+      <div class="panel-title">Generate your<br><span>QR Code</span> instantly</div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="url">🔗 URL</button>
+        <button class="tab" data-tab="text">📝 Text</button>
+        <button class="tab" data-tab="email">✉️ Email</button>
+      </div>
+
+      <!-- URL Tab -->
+      <div class="tab-content active" id="tab-url">
+        <div class="form-group">
+          <label class="form-label">Website URL</label>
+          <input class="form-input" type="url" id="input-url" placeholder="https://your-website.com" />
+        </div>
+      </div>
+
+      <!-- Text Tab -->
+      <div class="tab-content" id="tab-text">
+        <div class="form-group">
+          <label class="form-label">Your Text</label>
+          <textarea class="form-textarea" id="input-text" placeholder="Enter any text, phone number, address..."></textarea>
+        </div>
+      </div>
+
+      <!-- Email Tab -->
+      <div class="tab-content" id="tab-email">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" id="input-email-addr" placeholder="recipient@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input class="form-input" type="text" id="input-email-subj" placeholder="Subject line..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" id="input-email-body" placeholder="Your message..."></textarea>
+        </div>
+      </div>
+
+      <!-- Color + Size Options -->
+      <div class="options-row">
+        <div class="color-pick">
+          <span>Color</span>
+          <div class="color-swatch" style="background:#0D1B4B">
+            <input type="color" id="qr-color" value="#0D1B4B" title="QR Color">
+          </div>
+        </div>
+        <div class="color-pick">
+          <span>Background</span>
+          <div class="color-swatch" style="background:#ffffff; border:2px solid #E8EDFF;">
+            <input type="color" id="qr-bg" value="#ffffff" title="Background">
+          </div>
+        </div>
+        <select class="size-select" id="qr-size">
+          <option value="200">Small</option>
+          <option value="256" selected>Medium</option>
+          <option value="320">Large</option>
+        </select>
+      </div>
+
+      <!-- Generate Button -->
+      <button class="btn-generate" id="btn-gen">
+        <div class="btn-icon">
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <span>Generate QR Code</span>
+      </button>
+    </div>
+
+    <!-- RIGHT PANEL: Preview -->
+    <div class="right-panel">
+      <div class="qr-label">Preview</div>
+
+      <div class="qr-frame" id="qr-frame">
+        <div id="qr-output">
+          <div class="qr-placeholder">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <rect x="4" y="4" width="24" height="24" rx="4" stroke="#7A88B3" stroke-width="2.5"/>
+              <rect x="10" y="10" width="12" height="12" rx="2" fill="#7A88B3"/>
+              <rect x="36" y="4" width="24" height="24" rx="4" stroke="#7A88B3" stroke-width="2.5"/>
+              <rect x="42" y="10" width="12" height="12" rx="2" fill="#7A88B3"/>
+              <rect x="4" y="36" width="24" height="24" rx="4" stroke="#7A88B3" stroke-width="2.5"/>
+              <rect x="10" y="42" width="12" height="12" rx="2" fill="#7A88B3"/>
+              <rect x="36" y="36" width="6" height="6" rx="1" fill="#7A88B3"/>
+              <rect x="46" y="36" width="14" height="6" rx="1" fill="#7A88B3"/>
+              <rect x="36" y="46" width="14" height="6" rx="1" fill="#7A88B3"/>
+              <rect x="54" y="46" width="6" height="14" rx="1" fill="#7A88B3"/>
+            </svg>
+            <p>Your QR code will<br>appear here</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-controls">
+        <select class="right-select" id="error-level">
+          <option value="L">Error Correction: Low (7%)</option>
+          <option value="M" selected>Error Correction: Medium (15%)</option>
+          <option value="Q">Error Correction: High (25%)</option>
+          <option value="H">Error Correction: Max (30%)</option>
+        </select>
+        <div class="action-btns">
+          <button class="btn-action btn-download" id="btn-download">↓ Download</button>
+          <button class="btn-action btn-copy" id="btn-copy">⎘ Copy Text</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="qr-label" style="margin-bottom:10px">Recent</div>
+        <div class="history-strip" id="history-strip"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toast-msg">Copied!</span>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
